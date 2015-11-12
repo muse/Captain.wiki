@@ -7,83 +7,15 @@ The manuscript comes with a set of *required* keys under the **bar** section.
 These affect the actual bar, and don't specifically have much todo with the
 seperate scripts.
 
-### background
-#### default
-`#FF000000`
-#### example
-`#FF000000`, `#BB11AB99`, `#0F0F0F0F`
-#### type
-String
-#### description
-The foreground color of the bar.
-
-### foreground
-#### default
-`#FFFFFFFF`
-#### example
-`#FF000000`, `#BB11AB99`, `#0F0F0F0F`
-#### type
-String
-#### description
-The foreground color of the bar.
-
-### position
-#### default
-`||`
-#### example
-`volume|title|clock`, `volume`, `||clock:clock`
-#### type
-String
-#### description
-The format of the output send to the bar. You can specify between 0 and 2 pipes
-(|), they act as logical delimiters for alignment. You can specify multiple scripts
-in the alignment by splitting them with a colon (:). There is no limit of scripts
-one can specify. You are also free to specify the same script multiple times.
-
-### height
-#### default
-`20`
-#### example
-`5`, `40`, `20`
-#### type
-Integer
-#### description
-The height of the bar.
-
-### fonts
-#### default
-`monospace-9`
-#### example
-```
-monospace-9
-serif-9
-```
-#### type
-Array
-#### description
-The fonts used by the bar, they're passed to the bar in logical order. Therefor
-the first font specified in the array, will also be the first one to be passed
-to the bar..
-
-### offset
-#### default
-`0`
-#### example
-`0`, `3`, `5`
-#### type
-Integer
-#### description
-The top offset in the bar.
-
-### dock
-#### default
-`top`
-#### example
-`top`, `bottom`
-#### type
-String
-#### description
-The location of the bar, either `top` or `bottom`.
+| Key        | fallback      | type | description
+|------------|---------------|------|------------
+| background | `#FF000000`   | str  | The background color of the bar.
+| foreground | `#FFFFFFFF`   | str  | The foreground color of the bar.
+| position   | `||`          | str  | The format of the output send to the bar. You can specify between 0 and 2 pipes (|), they act as logical delimiters for alignment. You can specify multiple scripts in the alignment by splitting them with a colon (:). There is no limit of scripts one can specify. You are also free to specify the same script multiple times.
+| height     | `20`          | int  | The height of the bar
+| offset     | `0`           | int  | The top offset in the bar.
+| fonts      | `monospace-9` | arr  | The fonts used by the bar, they're passed to the bar in logical order. Therefor the first font specified in the array, will also be the first one to be passed to the bar.
+| dock       | `top`         | str  | The location of the bar, either `top` or `bottom`.
 
 An example section could look like this.
 
