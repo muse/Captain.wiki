@@ -36,13 +36,12 @@ date "+%I:%M %p" # This will display as 'HH:MM PM/AM'.
 ```
 
 Save the file and that's it. You're almost done already, this was the difficult
-part. You can learn how to display it [[here|Captainrc.md]].
+part.
 
 ## Delete
 You can decide to either **delete** the script, or choose not to display it. If
 you only want to temporary disable the script, I recommend checking out the
-[[captainrc|Captainrc.md]] section. If you actually want to delete the script,
-simply remove it.
+captainrc section. If you actually want to delete the script, simply remove it.
 
 ```
 $ rm /path/to/captain.d/clock
