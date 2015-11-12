@@ -7,11 +7,11 @@ The manuscript comes with a set of *required* keys under the **bar** section.
 These affect the actual bar, and don't specifically have much todo with the
 seperate scripts.
 
-| Key        | fallback      | type | description
+| key        | fallback      | type | description
 |------------|---------------|------|------------
 | background | `#FF000000`   | str  | The background color of the bar.
 | foreground | `#FFFFFFFF`   | str  | The foreground color of the bar.
-| position   | `||`          | str  | The format of the output send to the bar. You can specify between 0 and 2 pipes (|), they act as logical delimiters for alignment. You can specify multiple scripts in the alignment by splitting them with a colon (:). There is no limit of scripts one can specify. You are also free to specify the same script multiple times.
+| position   | `||`          | str  | The format of the output send to the bar. You can specify between 0 and 2 pipes, they act as logical delimiters for alignment. You can specify multiple scripts in the alignment by splitting them with a colon (:). There is no limit of scripts one can specify. You are also free to specify the same script multiple times.
 | height     | `20`          | int  | The height of the bar
 | offset     | `0`           | int  | The top offset in the bar.
 | fonts      | `monospace-9` | arr  | The fonts used by the bar, they're passed to the bar in logical order. Therefor the first font specified in the array, will also be the first one to be passed to the bar.
@@ -38,64 +38,29 @@ chest. Just like the `[bar]`, it uses a series of keys. The `foreground` and
 `background` are exactly the same and the documentation for this can be found in
 the `[bar]` section.
 
-### display
-#### default
-`false`
-#### example
-`true`, `false`
-#### type
-Boolean
-#### description
-Wheter to display the section or not. This can be used to temporarily disable
-displaying a certain section.
 
-### overline
-#### default
-`false`
-#### example
-`true`, `false`
-#### type
-Boolean
-#### description
-Wheter to draw a line above the current section.
+| key          | fallback | type | description
+|--------------|----------|------|------------
+| underline    | `false`  | bool | Wheter to draw a line under the current section.
+| overline     | `false`  | bool | Wheter to draw a line above the current section.
+| display      | `false`  | bool | Wheter to display the section or not. This can be used to temporarily disable displaying a certain section.
+| reload       | `5`      | int  | The time for the script to reload the output. It would make sense that the current window section updates more frequently then the clock section.
+| mouse-left   | `none`   | str  | The command to trigger when pressing the left mouse button.
+| mouse-right  | `none`   | str  | The command to trigger when pressing the right mouse button.
+| mouse-middle | `none`   | str  | The command to trigger when pressing the middle mouse button.
+| scroll-down  | `none`   | str  | The command to trigger when scrolling down.
+| scroll-up    | `none`   | str  | The command to trigger when scrollong up.
 
-### underline
-#### default
-`false`
-#### example
-`true`, `false`
-#### type
-Boolean
-#### description
-Wheter to draw a line under the current section.
+An example section could look like this.
 
-### reload
-#### default
-`5`
-#### example
-`0.1`, `1`, `5`
-#### type
-Integer
-#### description
-The time for the script to reload the output. It would make sense that the
-current window section updates more frequently then the clock section.
-
----
-
-Every section also has mouse events available to them, by default all of these
-are disabled.
-
-### mouse-middle
-### mouse-right
-### mouse-left
-### scroll-down
-### scroll-up
-#### default
-`5`
-#### example
-`0.1`, `1`, `5`
-#### type
-Integer
-#### description
-The time for the script to reload the output. It would make sense that the
-current window section updates more frequently then the clock section.
+```
+[clock]
+background = "#FF000000"
+foreground = "#FFFFFFFF"
+display = true
+overline = true
+underline = true
+scroll-up = "notify-send 'Being scrolled!'"
+mouse-left = "urxvt"
+reload = 5
+```
