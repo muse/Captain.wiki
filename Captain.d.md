@@ -47,5 +47,3 @@ simply remove it.
 ```
 $ rm /path/to/captain.d/clock
 ```
-
-

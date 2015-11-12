@@ -49,7 +49,7 @@ the `[bar]` section.
 | mouse-right  | `none`   | str  | The command to trigger when pressing the right mouse button.
 | mouse-middle | `none`   | str  | The command to trigger when pressing the middle mouse button.
 | scroll-down  | `none`   | str  | The command to trigger when scrolling down.
-| scroll-up    | `none`   | str  | The command to trigger when scrollong up.
+| scroll-up    | `none`   | str  | The command to trigger when scrolling up.
 
 An example section could look like this.
 
