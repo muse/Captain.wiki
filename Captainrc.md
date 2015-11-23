@@ -39,17 +39,18 @@ chest. Just like the `[bar]`, it uses a series of keys. The `foreground` and
 the `[bar]` section.
 
 
-| key          | fallback | type | description
-|--------------|----------|------|------------
-| underline    | `false`  | bool | Wheter to draw a line under the current section.
-| overline     | `false`  | bool | Wheter to draw a line above the current section.
-| display      | `false`  | bool | Wheter to display the section or not. This can be used to temporarily disable displaying a certain section.
-| reload       | `5`      | int  | The time for the script to reload the output. It would make sense that the current window section updates more frequently then the clock section.
-| mouse-left   | `none`   | str  | The command to trigger when pressing the left mouse button.
-| mouse-right  | `none`   | str  | The command to trigger when pressing the right mouse button.
-| mouse-middle | `none`   | str  | The command to trigger when pressing the middle mouse button.
-| scroll-down  | `none`   | str  | The command to trigger when scrolling down.
-| scroll-up    | `none`   | str  | The command to trigger when scrolling up.
+| key          | fallback    | type | description
+|--------------|-------------|------|------------
+| underline    | `false`     | bool | Wheter to draw a line under the current section.
+| overline     | `false`     | bool | Wheter to draw a line above the current section.
+| line         | `#FFFFFFFF` | str  | The overline and underline color.
+| display      | `false`     | bool | Wheter to display the section or not. This can be used to temporarily disable displaying a certain section.
+| reload       | `5`         | int  | The time for the script to reload the output. It would make sense that the current window section updates more frequently then the clock section.
+| mouse-left   | `none`      | str  | The command to trigger when pressing the left mouse button.
+| mouse-right  | `none`      | str  | The command to trigger when pressing the right mouse button.
+| mouse-middle | `none`      | str  | The command to trigger when pressing the middle mouse button.
+| scroll-down  | `none`      | str  | The command to trigger when scrolling down.
+| scroll-up    | `none`      | str  | The command to trigger when scrolling up.
 
 An example section could look like this.
 
