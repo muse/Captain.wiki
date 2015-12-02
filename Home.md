@@ -30,28 +30,19 @@ $ git clone https://github.com/muse/Captain
 ```
 
 You'll now have all the files locally in a folder named `Captain` and can start
-the deamon by running the `captian` executable in there. Make sure to set `+x` to
+the deamon by running the `captain` executable in there. Make sure to set `+x` to
 the `captain` executable and atleast `+r` to the `captain.d` scripts.
 
 ### Move
-You want to move the files to where they fit nicely in your current structure,
-for me this would be `~/.config/bspwm/Captain`, but this can be different for
-anyone else.
+You want to move the files to their according locations.
 
-```
-$ mv ./Captain ~/.config/bspwm/Captain
-```
+* `captain` -> $PATH # Anywhere where it is availabe in your PATH.
+* `captain.d` -> `~/.config/captain/captain.d`
+* `captainrc` -> `~/.config/captain/captainrc`
 
-You then want to add `./Captain/captain` to the bottom of your starting rc. This
-could be `bspwmrc` in my instance, or even the `xinitrc` in others. That is all
-there needs to be done, restart and start customizing from here on.
-
------
-
-I would like to mention that the structure might still change in the future.
-Right now the script heavily relies on having everything in the same
-directory (`captain`, `captainrc`, `captain.d`). This is likely up for change to make
-things more flexible.
+You then want to add `captain` to the bottom of your starting rc. This could be
+`bspwmrc` in my instance, or `xinitrc` in others. That is all there needs to be
+done, restart and start customizing from here on.
 
 ### Dependencies
 * Lemonbar (Lemonbar-xft also works and is recommended)
