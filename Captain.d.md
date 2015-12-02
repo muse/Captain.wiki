@@ -13,8 +13,8 @@ automatically detect the filetype this way, and thus don't show the correct
 syntax highglighting. You can prevent this by adding a shebang to the top of the
 file `#!/usr/bin/env bash` or for vim, add `# vim: ft=sh`.
 
-## New
-Adding a new script is really easy, we already know about the naming conventions
+## Normal
+Adding a normal script is really easy, we already know about the naming conventions
 so we'll add one named `clock`.
 
 ```
@@ -38,10 +38,34 @@ date "+%I:%M %p" # This will display as 'HH:MM PM/AM'.
 Save the file and that's it. You're almost done already, this was the difficult
 part.
 
+## Manual
+Creating a manual script is slightly more difficult. The naming conventions
+still apply here, so let's make the same clock here.
+
+```
+$ <editor> /path/to/captain.d/clock
+```
+
+We'll want to add the recommended snippet of code here.
+
+```
+#!/usr/bin/env bash
+```
+
+So far still the same, now the actual manual mode. We still want to show using
+the `date`. But we now have to do a little more effort.
+
+```
+echo "%{F<#fg#>}$(date \"+%I:%M %p\")%{F-}" # This will display as 'HH:MM PM/AM'.
+```
+
+This probably looks quite confusing. This is all explained in `captainrc`
+section of the wiki, that should wrap this up.
+
 ## Delete
-You can decide to either **delete** the script, or choose not to display it. If
-you only want to temporary disable the script, I recommend checking out the
-captainrc section. If you actually want to delete the script, simply remove it.
+You can decide to either **delete** the script, or choose not to display it. By
+omitting it from the `bar-format` you choose not to display the script. If you
+actually want to delete the script, simply remove it.
 
 ```
 $ rm /path/to/captain.d/clock

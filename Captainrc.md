@@ -43,8 +43,8 @@ the `[bar]` section.
 |--------------|-------------|------|------------
 | underline    | `false`     | bool | Wheter to draw a line under the current section.
 | overline     | `false`     | bool | Wheter to draw a line above the current section.
+| manual       | `false`     | bool | Wheter to parse in manual or normal mode.
 | line         | `#FFFFFFFF` | str  | The overline and underline color.
-| display      | `false`     | bool | Wheter to display the section or not. This can be used to temporarily disable displaying a certain section.
 | reload       | `5`         | int  | The time for the script to reload the output. It would make sense that the current window section updates more frequently then the clock section.
 | mouse-left   | `none`      | str  | The command to trigger when pressing the left mouse button.
 | mouse-right  | `none`      | str  | The command to trigger when pressing the right mouse button.
@@ -58,10 +58,71 @@ An example section could look like this.
 [clock]
 background = "#FF000000"
 foreground = "#FFFFFFFF"
-display = true
 overline = true
 underline = true
 scroll-up = "notify-send 'Being scrolled!'"
 mouse-left = "urxvt"
 reload = 5
 ```
+
+## Manual
+Manual mode allows you to bring even more customisation to the board. With a
+tiny parser you are able to embed variables, and have them converted to their
+values when running Captain. You create a new section like any other, and
+specify `manual = true` at the top. This tells Captain to parse everything
+manually. You're now able to put variables in script like so: `<#variable#>`
+(Please don't use spaces). If you want to embed events, use `<@event@>`.
+
+Let's make an example.
+
+```
+[clock]
+# Initialise manual mode.
+manual = true
+
+# If you didn't like the long notation, use fg and/or bg.
+fg = "#FF123456"
+bg = "#FF000FFF"
+
+# You define events the same way you define variables, when embedding however
+# there will be a difference.
+onrightclick = "notify-send \"$(date)\"
+
+# This is still at all times required!
+reload = 1
+```
+
+The config has been created, now we put it to work.
+
+```
+echo "%{A1:<@onrightclick@>:}%{F<#fg#>}%{B<#bg#>} $(date) %{F-}%{B-}%{A}"
+```
+
+There's a lot of text here, lets break it down.
+
+> `%{A1:<@onrightclick@>:}`
+
+Lemonbar allows you to create events handles like this, normally you would put a
+word relevant to the script in there, and catch that at the end. We're doing all
+that for you. By using `<@ & @>` and not `<# & #>` we tell Captain to listen to
+this handle, and execute the matching command when found.
+
+> `%{F<#fg#>}%{B<#bg#>}`
+
+Lemonbar used `%{F}` and `%{B}` to specify colors. We simply specify our
+variable reference in there, which will be replaced with the value later on.
+
+> `$(date)
+
+The content we're embedding. Whenever you are not using manual mode, you would
+only be using this part.`
+
+> `%{F-}%{B-}%{A}`
+
+Every closing tag we openend before, nothing special here.
+
+A few notes notes:
+
+* You don't need to use all the variables/events you create.
+* There is no limit of variables/events to create.
+* You can specify the variables/events multiple times.
