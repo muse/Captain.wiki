@@ -16,9 +16,9 @@ maintaining it. Captain is split up in 3 sections.
 
 You can read more about these in their seperate sections.
 
-* [[captain|Captain.md]]
-* [[captain.d|Captain.d.md]]
-* [[captainrc|Captainrc.md]]
+* [[captain|Captain]]
+* [[captain.d|Captain.d]]
+* [[captainrc|Captainrc]]
 
 ## Installation
 ### Clone
