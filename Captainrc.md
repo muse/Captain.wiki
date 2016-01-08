@@ -16,6 +16,7 @@ seperate scripts.
 | offset     | `0`           | int  | The top offset in the bar.
 | fonts      | `monospace-9` | arr  | The fonts used by the bar, they're passed to the bar in logical order. Therefor the first font specified in the array, will also be the first one to be passed to the bar.
 | dock       | `top`         | str  | The location of the bar, either `top` or `bottom`.
+| force      | `true`        | bool | Force docking without asking the window manager. (Needed if the window manager isn't EWMH compliant)
 
 An example section could look like this.
 
