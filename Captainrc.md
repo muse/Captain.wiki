@@ -11,7 +11,7 @@ seperate scripts.
 |------------|---------------|------|------------
 | background | `#FF000000`   | str  | The background color of the bar.
 | foreground | `#FFFFFFFF`   | str  | The foreground color of the bar.
-| position   | `||`          | str  | The format of the output send to the bar. You can specify between 0 and 2 pipes, they act as logical delimiters for alignment. You can specify multiple scripts in the alignment by splitting them with a colon (:). There is no limit of scripts one can specify. You are also free to specify the same script multiple times.
+| format   | `||`          | str  | The format of the output send to the bar. You can specify between 0 and 2 pipes, they act as logical delimiters for alignment. You can specify multiple scripts in the alignment by splitting them with a colon (:). There is no limit of scripts one can specify. You are also free to specify the same script multiple times.
 | height     | `20`          | int  | The height of the bar
 | offset     | `0`           | int  | The top offset in the bar.
 | fonts      | `monospace-9` | arr  | The fonts used by the bar, they're passed to the bar in logical order. Therefor the first font specified in the array, will also be the first one to be passed to the bar.
