@@ -113,7 +113,7 @@ this handle, and execute the matching command when found.
 Lemonbar used `%{F}` and `%{B}` to specify colors. We simply specify our
 variable reference in there, which will be replaced with the value later on.
 
-> `$(date)
+> `$(date)`
 
 The content we're embedding. Whenever you are not using manual mode, you would
 only be using this part.`
